@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kraftshala — Get Hired in Marketing, On Day One</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15171C;
+    --paper:#FFFFFF;
+    --paper-2:#F6F6F4;
+    --amber:#F1AE13;
+    --amber-dark:#C98E0A;
+    --sage:#5C7A6B;
+    --sage-light:#7E9A8B;
+    --hairline:#D8D2C4;
+    --ink-soft: rgba(21,23,28,0.65);
+    --ink-faint: rgba(21,23,28,0.42);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--amber);
+    display:inline-block;
+    border-radius:1px;
+  }
+
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(247,243,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:700; font-size:20px;
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--amber);}
+  .topbar-cta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.04em;
+    background:var(--ink); color:var(--paper);
+    padding:10px 18px; border-radius:3px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:72px 0 56px;
+    border-bottom:1px solid var(--hairline);
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.25fr 0.9fr;
+    gap:56px;
+    align-items:start;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.2vw,68px);
+    line-height:1.04;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--amber-dark);
+  }
+  .hero-sub{
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+    margin-bottom:30px;
+  }
+  .hero-actions{
+    display:flex; gap:14px; flex-wrap:wrap;
+    margin-bottom:28px;
+  }
+  .btn-primary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; letter-spacing:0.03em;
+    background:var(--amber); color:var(--ink);
+    padding:15px 26px; border-radius:3px;
+    text-decoration:none; border:1px solid var(--amber);
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover{background:var(--amber-dark); border-color:var(--amber-dark); transform:translateY(-1px);}
+  .btn-secondary{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; letter-spacing:0.03em;
+    background:transparent; color:var(--ink);
+    padding:15px 26px; border-radius:3px;
+    text-decoration:none; border:1px solid var(--ink);
+    cursor:pointer;
+    transition:background 0.15s ease, color 0.15s ease;
+  }
+  .btn-secondary:hover{background:var(--ink); color:var(--paper);}
+
+  .hero-tags{
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.03em;
+    border:1px solid var(--hairline);
+    background:var(--paper-2);
+    padding:6px 10px; border-radius:3px;
+    color:var(--ink-soft);
+  }
+
+  .hero-card{
+    background:var(--ink); color:var(--paper);
+    border-radius:6px; padding:30px 28px;
+    position:relative; overflow:hidden;
+  }
+  .hero-card::before{
+    content:'';
+    position:absolute; top:-40px; right:-40px;
+    width:160px; height:160px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,118,44,0.35), transparent 70%);
+  }
+  .hc-label{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(247,243,236,0.55); margin-bottom:6px;
+  }
+  .hc-num{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:46px; color:var(--paper); line-height:1;
+    margin-bottom:2px;
+  }
+  .hc-num .unit{font-size:22px; color:var(--amber);}
+  .hc-row{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    padding:16px 0;
+    border-bottom:1px solid rgba(247,243,236,0.14);
+  }
+  .hc-row:last-child{border-bottom:none; padding-bottom:0;}
+  .hc-row:first-child{padding-top:0;}
+  .hc-row .hc-text{font-size:13px; color:rgba(247,243,236,0.7); max-width:140px; text-align:right;}
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    padding:18px 0;
+    border-bottom:1px solid var(--hairline);
+    overflow:hidden;
+  }
+  .trust-track{
+    display:flex; gap:48px; white-space:nowrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:var(--ink-faint);
+    letter-spacing:0.02em;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:64px 0;}
+  .section-head{
+    margin-bottom:36px;
+    max-width:640px;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,40px);
+    margin-top:14px;
+    line-height:1.12;
+  }
+  .section-head p{
+    color:var(--ink-soft); font-size:16px; margin-top:14px;
+  }
+
+  /* ---------- Path selector ---------- */
+  .paths{
+    border-bottom:1px solid var(--hairline);
+    background:var(--paper-2);
+  }
+  .path-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    border:1px solid var(--hairline); border-radius:6px;
+    overflow:hidden;
+  }
+  .path-card{
+    background:var(--paper); padding:34px 30px;
+    position:relative;
+  }
+  .path-card + .path-card{border-left:1px solid var(--hairline);}
+  .path-card .pc-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--sage);
+  }
+  .path-card h3{font-size:25px; margin:10px 0 12px;}
+  .path-card p{color:var(--ink-soft); font-size:14.5px; margin-bottom:18px;}
+  .pc-stats{display:flex; gap:22px; margin-bottom:22px;}
+  .pc-stat .v{font-family:'JetBrains Mono', monospace; font-weight:700; font-size:19px;}
+  .pc-stat .l{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em;}
+  .pc-cta{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'JetBrains Mono', monospace; font-size:12.5px;
+    color:var(--amber-dark); text-decoration:none; border-bottom:1px solid var(--amber-dark);
+    padding-bottom:2px;
+  }
+
+  /* ---------- Day strip (signature element) ---------- */
+  .day-strip-wrap{border-bottom:1px solid var(--hairline);}
+  .day-rail{
+    display:flex; gap:0; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:8px; margin:0 -28px; padding-left:28px; padding-right:28px;
+  }
+  .day-rail::-webkit-scrollbar{height:5px;}
+  .day-rail::-webkit-scrollbar-thumb{background:var(--hairline); border-radius:4px;}
+  .day-block{
+    flex:0 0 220px; scroll-snap-align:start;
+    border-right:1px dashed var(--hairline);
+    padding:20px 22px;
+  }
+  .day-block:last-child{border-right:none;}
+  .day-time{
+    font-family:'JetBrains Mono', monospace; font-size:12px;
+    color:var(--amber-dark); font-weight:700; margin-bottom:8px;
+  }
+  .day-title{font-family:'Fraunces', serif; font-weight:500; font-size:17px; margin-bottom:6px;}
+  .day-desc{font-size:13px; color:var(--ink-soft); line-height:1.45;}
+
+  /* ---------- Module rail ---------- */
+  .modules-rail{
+    display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
+    padding-bottom:14px; margin:0 -28px 0; padding-left:28px; padding-right:28px;
+  }
+  .modules-rail::-webkit-scrollbar{height:5px;}
+  .modules-rail::-webkit-scrollbar-thumb{background:var(--hairline); border-radius:4px;}
+  .mod-card{
+    flex:0 0 270px; scroll-snap-align:start;
+    background:var(--paper-2); border:1px solid var(--hairline);
+    border-radius:6px; padding:22px 20px;
+  }
+  .mod-hours{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    color:var(--sage); letter-spacing:0.03em; margin-bottom:10px;
+  }
+  .mod-card h4{font-family:'Fraunces', serif; font-weight:600; font-size:18px; margin-bottom:8px; line-height:1.2;}
+  .mod-card p{font-size:13.5px; color:var(--ink-soft); margin-bottom:12px;}
+  .mod-ai{
+    font-size:12px; color:var(--ink-faint); border-top:1px solid var(--hairline);
+    padding-top:10px;
+  }
+  .mod-ai b{color:var(--ink);}
+
+  /* ---------- Testimonial / review ---------- */
+  .testimonial{
+    background:var(--ink); color:var(--paper);
+  }
+  .test-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:50px; align-items:center;}
+  .test-quote{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:500;
+    font-size:clamp(20px,2.4vw,27px); line-height:1.42;
+    color:var(--paper);
+  }
+  .test-by{margin-top:22px; font-family:'JetBrains Mono', monospace; font-size:13px; color:rgba(247,243,236,0.6);}
+  .test-by b{color:var(--amber);}
+  .test-points{display:flex; flex-direction:column; gap:18px;}
+  .test-point{
+    border-left:2px solid var(--amber);
+    padding-left:16px;
+  }
+  .test-point .tp-h{font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(247,243,236,0.5); margin-bottom:4px;}
+  .test-point .tp-b{font-size:14.5px; color:rgba(247,243,236,0.88); line-height:1.5;}
+
+  /* ---------- Roles ---------- */
+  .roles-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--hairline); border:1px solid var(--hairline); border-radius:6px; overflow:hidden;
+  }
+  .role-card{background:var(--paper); padding:24px 22px;}
+  .role-card h4{font-family:'Fraunces', serif; font-weight:600; font-size:17px; margin-bottom:8px;}
+  .role-card p{font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+
+  /* ---------- Accountability banner ---------- */
+  .accountability{
+    background:var(--sage); color:var(--paper);
+    border-radius:6px; padding:38px 34px;
+    display:flex; justify-content:space-between; align-items:center; gap:30px;
+    flex-wrap:wrap;
+  }
+  .acc-text h3{font-family:'Fraunces', serif; font-size:25px; margin-bottom:8px; color:var(--paper);}
+  .acc-text p{font-size:14.5px; color:rgba(247,243,236,0.85); max-width:440px;}
+  .acc-num{font-family:'JetBrains Mono', monospace; font-size:46px; font-weight:700; color:var(--paper); white-space:nowrap;}
+  .acc-num span{font-size:16px; display:block; color:rgba(247,243,236,0.7); font-weight:400; margin-top:4px;}
+
+  /* ---------- Form section ---------- */
+  .form-section{
+    background:var(--paper-2);
+    border-top:1px solid var(--hairline);
+    border-bottom:1px solid var(--hairline);
+  }
+  .form-grid{display:grid; grid-template-columns:0.85fr 1fr; gap:50px; align-items:start;}
+  .form-card{
+    background:var(--paper); border:1px solid var(--hairline); border-radius:6px;
+    padding:32px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-family:'JetBrains Mono', monospace; font-size:11.5px;
+    letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:7px;
+  }
+  .field input, .field select{
+    width:100%; padding:13px 14px; font-family:'Inter', sans-serif; font-size:14.5px;
+    border:1px solid var(--hairline); border-radius:4px; background:var(--paper);
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus{
+    outline:2px solid var(--amber); outline-offset:1px; border-color:var(--amber);
+  }
+  .form-submit{
+    width:100%; font-family:'JetBrains Mono', monospace; font-size:14px; letter-spacing:0.03em;
+    background:var(--amber); color:var(--ink); border:none; padding:16px;
+    border-radius:4px; cursor:pointer; margin-top:6px;
+    transition:background 0.15s ease;
+  }
+  .form-submit:hover{background:var(--amber-dark);}
+  .form-note{font-size:12px; color:var(--ink-faint); margin-top:12px; text-align:center;}
+  .form-success{
+    display:none; text-align:center; padding:30px 10px;
+  }
+  .form-success.show{display:block;}
+  .form-success h3{font-family:'Fraunces', serif; font-size:22px; margin-bottom:10px;}
+  .form-success p{color:var(--ink-soft); font-size:14.5px; margin-bottom:20px;}
+
+  .form-side-head{font-size:13px; color:var(--sage); font-family:'JetBrains Mono', monospace; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:14px;}
+  .form-faq{border-top:1px solid var(--hairline); padding:16px 0;}
+  .form-faq:last-child{border-bottom:1px solid var(--hairline);}
+  .form-faq h4{font-family:'Fraunces', serif; font-weight:600; font-size:15.5px; margin-bottom:6px;}
+  .form-faq p{font-size:13.5px; color:var(--ink-soft); line-height:1.5;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:38px 0; }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;
+  }
+  .footer-inner p{font-size:12.5px; color:var(--ink-faint);}
+  .footer-links{display:flex; gap:18px; font-size:12.5px; color:var(--ink-soft);}
+  .footer-links a{text-decoration:none;}
+  .footer-links a:hover{color:var(--amber-dark);}
+
+  /* ---------- Sticky mobile CTA ---------- */
+  .sticky-cta{
+    display:none;
+    position:fixed; bottom:0; left:0; right:0; z-index:60;
+    background:var(--ink); padding:12px 16px;
+    border-top:1px solid var(--hairline);
+  }
+  .sticky-cta a{
+    display:block; text-align:center; background:var(--amber); color:var(--ink);
+    font-family:'JetBrains Mono', monospace; font-size:13px; padding:13px;
+    border-radius:4px; text-decoration:none;
+  }
+
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr; gap:36px;}
+    .path-grid{grid-template-columns:1fr;}
+    .path-card + .path-card{border-left:none; border-top:1px solid var(--hairline);}
+    .test-grid{grid-template-columns:1fr; gap:30px;}
+    .roles-grid{grid-template-columns:1fr 1fr;}
+    .form-grid{grid-template-columns:1fr;}
+    .accountability{flex-direction:column; align-items:flex-start;}
+    .sticky-cta{display:block;}
+    body{padding-bottom:64px;}
+  }
+  @media (max-width:560px){
+    .roles-grid{grid-template-columns:1fr;}
+    .hero-actions{flex-direction:column;}
+    .hero-actions a{width:100%; justify-content:center; text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"></div>
+    <a href="https://www.linkedin.com/in/vishwajeet-kumbhar/" target="_blank" rel="noopener" class="topbar-cta">CONNECT ON LINKEDIN →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">REVIEWED BY AN ACTUAL MLP 41 STUDENT</div>
+      <h1>Marketing jobs aren't given.<br>You're trained to <em>earn</em> one.</h1>
+      <p class="hero-sub">920+ hours of live brand work, real deadlines, and a placement team that doesn't stop until you're hired at ₹4.5–10.05L. No prior experience needed — just the intent to show up.</p>
+      <div class="hero-actions">
+        <a href="https://kraftshalacom.ref-r.com/c/i/32391/15613363" target="_blank" rel="noopener" class="btn-primary">APPLY DIRECTLY ON KRAFTSHALA →</a>
+        <a href="https://www.linkedin.com/in/vishwajeet-kumbhar/" target="_blank" rel="noopener" class="btn-secondary">CONNECT ON LINKEDIN</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">94% PLACEMENT RATE</span>
+        <span class="tag">3000+ PLACED</span>
+        <span class="tag">60% REFUND IF JOB &lt; ₹4.5L</span>
+        <span class="tag">OPEN TO ANY DEGREE</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-row">
+        <div>
+          <div class="hc-label">Highest CTC</div>
+          <div class="hc-num">₹10.05<span class="unit">L</span></div>
+        </div>
+        <div class="hc-text">Digital Marketing Course, 6-month track</div>
+      </div>
+      <div class="hc-row">
+        <div>
+          <div class="hc-label">Avg. time to placement</div>
+          <div class="hc-num">&lt;4<span class="unit">mo</span></div>
+        </div>
+        <div class="hc-text">Some placed in week 1 post-course</div>
+      </div>
+      <div class="hc-row">
+        <div>
+          <div class="hc-label">Live brand projects</div>
+          <div class="hc-num">8<span class="unit">+</span></div>
+        </div>
+        <div class="hc-text">Meta, Google, SEO, Programmatic, Ecom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-track">
+      <span>HIRED FROM HERE → AMAZON</span>
+      <span>NYKAA</span>
+      <span>PUBLICIS</span>
+      <span>PERFORMICS</span>
+      <span>WPP</span>
+      <span>DENTSU</span>
+      <span>GOOGLE</span>
+      <span>NESTLÉ</span>
+      <span>HUL</span>
+    </div>
+  </div>
+</div>
+
+<!-- PATH SELECTOR -->
+<section class="paths">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">CHOOSE YOUR TRACK</div>
+      <h2>Two programs. One placement promise.</h2>
+      <p>Both are built on the same case-based, live-project model — the difference is domain depth and duration.</p>
+    </div>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="pc-tag">Marketing Domain</div>
+        <h3>Digital Marketing Course</h3>
+        <p>6 months, full-time online. Meta Ads, Google Ads, SEO/GEO, Ecommerce & Quick Commerce, Programmatic, Content & Social — with AI tooling built into every module.</p>
+        <div class="pc-stats">
+          <div class="pc-stat"><div class="v">920+ hrs</div><div class="l">live training</div></div>
+          <div class="pc-stat"><div class="v">₹10.05L</div><div class="l">highest CTC</div></div>
+          <div class="pc-stat"><div class="v">94%</div><div class="l">placement rate</div></div>
+        </div>
+        <a href="https://kraftshalacom.ref-r.com/c/i/32391/15613363" target="_blank" rel="noopener" class="pc-cta">APPLY FOR THIS TRACK →</a>
+      </div>
+
+      <div class="path-card">
+        <div class="pc-tag">Sales & Business Domain</div>
+        <h3>PGP in AI-Led Sales, Marketing & Business</h3>
+        <p>9 months, online or on-campus (Gurugram). B2B sales, FMCG category management, performance marketing, and business leadership fundamentals — built like a B-school, run like a brand.</p>
+        <div class="pc-stats">
+          <div class="pc-stat"><div class="v">1,400+ hrs</div><div class="l">live training</div></div>
+          <div class="pc-stat"><div class="v">₹22L</div><div class="l">highest CTC</div></div>
+          <div class="pc-stat"><div class="v">100%</div><div class="l">placement rate</div></div>
+        </div>
+        <a href="https://kraftshalacom.ref-r.com/c/i/32391/15613363" target="_blank" rel="noopener" class="pc-cta">APPLY FOR THIS TRACK →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY STRIP -->
+<section class="day-strip-wrap">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:24px;">
+      <div class="eyebrow">A TUESDAY, FOR EXAMPLE</div>
+      <h2>What a real day looks like</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="day-rail">
+      <div class="day-block">
+        <div class="day-time">9:00 – 11:00</div>
+        <div class="day-title">Live function class</div>
+        <div class="day-desc">Meta Ads, Google Ads, SEO or Programmatic — taught by people who've run these budgets for real brands.</div>
+      </div>
+      <div class="day-block">
+        <div class="day-time">11:00 – 1:00</div>
+        <div class="day-title">Applied practice</div>
+        <div class="day-desc">You run the concept yourself — not a quiz, an actual campaign setup or audit.</div>
+      </div>
+      <div class="day-block">
+        <div class="day-time">1:00 – 2:00</div>
+        <div class="day-title">Lunch</div>
+        <div class="day-desc">A real break. You'll need it.</div>
+      </div>
+      <div class="day-block">
+        <div class="day-time">2:00 – 3:00</div>
+        <div class="day-title">Project work / Excel</div>
+        <div class="day-desc">Group or individual brand assignment, usually due same day or next.</div>
+      </div>
+      <div class="day-block">
+        <div class="day-time">3:00 – 4:30</div>
+        <div class="day-title">Expert feedback</div>
+        <div class="day-desc">Direct coaching on your actual work, not generic notes.</div>
+      </div>
+      <div class="day-block">
+        <div class="day-time">5:00 – 7:00</div>
+        <div class="day-title">Human skills</div>
+        <div class="day-desc">Communication, CV building, mock interviews — the part most courses skip.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">CURRICULUM</div>
+      <h2>Every channel you'd actually get hired to run</h2>
+      <p>Scroll through — each module ends in a live brand project, not a quiz.</p>
+    </div>
+
+    <div class="modules-rail">
+      <div class="mod-card">
+        <div class="mod-hours">20 HRS · BRAND STRATEGY</div>
+        <h4>Think like a marketer first</h4>
+        <p>Briefs, competitive analysis, consumer personas, positioning, RTBs.</p>
+        <div class="mod-ai"><b>AI in action:</b> persona generation, review mining for white space</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">130 HRS · META ADS</div>
+        <h4>Paid social, end to end</h4>
+        <p>Auction mechanics, bidding, audiences, creative formats, attribution.</p>
+        <div class="mod-ai"><b>AI in action:</b> creative generation, ad copy, campaign data analysis</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">90 HRS · ECOM & Q-COMMERCE</div>
+        <h4>Win on Amazon, Flipkart, D2C</h4>
+        <p>Listings, Sponsored Ads, Shopify setup, PDP optimization.</p>
+        <div class="mod-ai"><b>AI in action:</b> PDP copy, A+ content, competitor analysis</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">85 HRS · GOOGLE SEARCH ADS</div>
+        <h4>High-ROI search campaigns</h4>
+        <p>Auction systems, keyword research, bidding strategies, attribution models.</p>
+        <div class="mod-ai"><b>AI in action:</b> keyword clustering, ad copy, audience insights</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">115 HRS · SEO & LLM OPTIMIZATION</div>
+        <h4>Rank on Google — and on ChatGPT</h4>
+        <p>Technical SEO, Core Web Vitals, GEO/AEO, backlink strategy, GA4.</p>
+        <div class="mod-ai"><b>AI in action:</b> technical audits, blog writing, LLM optimization</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">50 HRS · PROGRAMMATIC & CM360</div>
+        <h4>DSPs, SSPs, exchanges, DV360</h4>
+        <p>Auction dynamics, PG/PMP/Open Exchange deals, floodlight tracking, CM360 trafficking.</p>
+        <div class="mod-ai"><b>AI in action:</b> pacing insights, audience segment creation</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">110 HRS · CONTENT & SOCIAL</div>
+        <h4>Build a public portfolio</h4>
+        <p>Content calendars, reels scripting and editing, SEO blogs, brand voice.</p>
+        <div class="mod-ai"><b>AI in action:</b> social listening, sentiment analysis, scripts</div>
+      </div>
+      <div class="mod-card">
+        <div class="mod-hours">100 HRS · HUMAN SKILLS</div>
+        <h4>The part that gets you hired</h4>
+        <p>CV building, mock interviews, storytelling, workplace behaviour.</p>
+        <div class="mod-ai"><b>AI in action:</b> mock interview feedback, ATS-ready CV wording</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="wrap test-grid">
+    <div>
+      <p class="test-quote">"It was hectic at first — deadlines, projects, a real timetable. Months in, it became discipline. Every assignment was industry-based, and you were responsible for the outcome."</p>
+      <div class="test-by">— <b>Vishwajeet Kumbhar</b>, Marketing Launchpad, MLP Batch 41</div>
+    </div>
+    <div class="test-points">
+      <div class="test-point">
+        <div class="tp-h">On the workload</div>
+        <div class="tp-b">Every topic ends in an assignment — solo or group — with a same-day or next-day deadline. It's structured like a job, not a course.</div>
+      </div>
+      <div class="test-point">
+        <div class="tp-h">On the projects</div>
+        <div class="tp-b">Two live brand projects per module track: build a strategy, a media plan, a competitor analysis — then defend it in a real interview-style viva.</div>
+      </div>
+      <div class="test-point">
+        <div class="tp-h">On placements</div>
+        <div class="tp-b">Some students were placed within a week of finishing. If an internship doesn't convert, you go back into the placement pool — support continues until you have a job.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">OUTCOMES</div>
+      <h2>Roles past students walked into</h2>
+    </div>
+    <div class="roles-grid">
+      <div class="role-card">
+        <h4>Performance Marketing Analyst</h4>
+        <p>Analyzing campaign performance, tweaking ads, testing strategies, optimizing spend.</p>
+      </div>
+      <div class="role-card">
+        <h4>Digital Marketing Analyst</h4>
+        <p>Diving into data, building reports, tracking KPIs, presenting insights.</p>
+      </div>
+      <div class="role-card">
+        <h4>Marketing Associate</h4>
+        <p>Planning and executing campaigns, coordinating teams, managing social.</p>
+      </div>
+      <div class="role-card">
+        <h4>Brand Executive</h4>
+        <p>Managing brand campaigns, channel consistency, market trend analysis.</p>
+      </div>
+      <div class="role-card">
+        <h4>Growth Marketing Executive</h4>
+        <p>Identifying growth levers, running experiments, optimizing acquisition.</p>
+      </div>
+      <div class="role-card">
+        <h4>SEO Analyst</h4>
+        <p>Keyword research, on-page optimization, traffic monitoring, ranking strategy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOUNTABILITY -->
+<section>
+  <div class="wrap">
+    <div class="accountability">
+      <div class="acc-text">
+        <h3>Real accountability, not a promise</h3>
+        <p>If your job offer comes in below ₹4.5L, Kraftshala refunds 60% of your fee. Their incentive is your outcome — not your enrollment.</p>
+      </div>
+      <div class="acc-num">60%<span>refund if job &lt; ₹4.5L</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="form-section" id="apply">
+  <div class="wrap form-grid">
+    <div>
+      <div class="form-side-head">BEFORE YOU APPLY</div>
+      <div class="form-faq">
+        <h4>What if my job offer comes in below ₹4.5L?</h4>
+        <p>You get a 60% refund on your program fee. The accountability is built into the placement model, not a side promise.</p>
+      </div>
+      <div class="form-faq">
+        <h4>Do I need a marketing background?</h4>
+        <p>No. Students from every educational field are accepted — what matters is intent and willingness to put in the hours.</p>
+      </div>
+      <div class="form-faq">
+        <h4>How long until I'm placed?</h4>
+        <p>Average is under 4 months post-course. Some are placed within the first week; support continues until you're hired.</p>
+      </div>
+      <div class="form-faq">
+        <h4>Still deciding between tracks?</h4>
+        <p>Book a quick call and I'll walk you through which one fits your background and goals.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <div class="eyebrow" style="margin-bottom:14px;">TALK TO ME FIRST</div>
+      <h2 style="font-size:24px; margin-bottom:8px;">Have questions before applying?</h2>
+      <p style="color:var(--ink-soft); font-size:14px; margin-bottom:26px;">I went through this program myself — happy to share the real picture, no sales pitch.</p>
+
+      <a href="https://calendly.com/connect_with_vishwajeet/15min" target="_blank" rel="noopener" class="btn-primary" style="justify-content:center; width:100%; margin-bottom:14px;">BOOK A 15-MIN DISCOVERY CALL →</a>
+      <a href="https://www.linkedin.com/in/vishwajeet-kumbhar/" target="_blank" rel="noopener" class="btn-secondary" style="justify-content:center; width:100%; display:flex; margin-bottom:22px;">CONNECT ON LINKEDIN</a>
+
+      <div style="border-top:1px solid var(--hairline); padding-top:20px;">
+        <p style="font-size:13px; color:var(--ink-faint); margin-bottom:14px;">Ready to apply? Go straight to Kraftshala:</p>
+        <a href="https://kraftshalacom.ref-r.com/c/i/32391/15613363" target="_blank" rel="noopener" class="pc-cta">APPLY ON KRAFTSHALA →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>Independent review & referral page. Not an official Kraftshala property.</p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/vishwajeet-kumbhar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://calendly.com/connect_with_vishwajeet/15min" target="_blank" rel="noopener">Book a call</a>
+      <a href="https://kraftshalacom.ref-r.com/c/i/32391/15613363" target="_blank" rel="noopener">Apply on Kraftshala</a>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://www.linkedin.com/in/vishwajeet-kumbhar/" target="_blank" rel="noopener">CONNECT ON LINKEDIN →</a>
+</div>
+
+<script>
+</script>
+
+</body>
+</html>
